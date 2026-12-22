@@ -868,12 +868,12 @@
       const niche = form.niche.value;
       const link = form.link.value || 'Не указана';
 
-      const message = `🔥 *НОВАЯ ЗАЯВКА С САЙТА!*\n\n` +
-                      `👤 *Имя:* ${name}\n` +
-                      `📞 *Контакт:* ${contact}\n` +
-                      `🏢 *Сфера:* ${niche}\n` +
-                      `🔗 *Профиль/Сайт:* ${link}\n\n` +
-                      `📍 *Офис:* Сочи, ул. Яна Фабрициуса, 57Б`;
+      const message = `🔥 НОВАЯ ЗАЯВКА С САЙТА!\n\n` +
+                      `👤 Имя: ${name}\n` +
+                      `📞 Контакт: ${contact}\n` +
+                      `🏢 Сфера: ${niche}\n` +
+                      `🔗 Профиль/Сайт: ${link}\n\n` +
+                      `📍 Офис: Сочи, ул. Яна Фабрициуса, 57Б`;
 
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span>Отправляем...</span>';
@@ -885,11 +885,11 @@
           body: JSON.stringify({
             chat_id: chatId,
             text: message,
-            parse_mode: 'Markdown'
+            // Send as plain text; do not parse user input as Markdown
           })
         });
 
-        if (response.ok) {
+        const result = await response.json(); if (response.ok && result.ok === true) {
           alert('Спасибо за заявку! Мы уже получили уведомление и свяжемся с вами в течение 15 минут.');
           form.reset();
         } else {
