@@ -259,7 +259,7 @@
    <p class="gr-note">Иллюстративная модель, не гарантия результата. Все параметры можно менять. Расчёт не учитывает отписки и пересечение аудиторий; реальные прогнозы строятся на аналитике вашей компании.</p>
   </div>
  </div>
- <div class="gr-footer"><span><i data-lucide="database"></i> Вы инвестируете в собственный бизнес. Аудитория, контент и знания остаются у вас.</span><a href="https://t.me/DZHORG?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%BD%D0%B5%D0%B4%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BD%D0%BE%D0%BC%D0%BD%D0%BE%D0%B9%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D0%BF%D1%80%D0%B8%D0%B2%D0%BB%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B2%20%D0%BC%D0%BE%D1%8E%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%83%D1%8E%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8E." target="_top" rel="noopener">Обсудить внедрение ↗</a></div>
+ <div class="gr-footer"><span><i data-lucide="database"></i> Вы инвестируете в собственный бизнес. Аудитория, контент и знания остаются у вас.</span><a href="#solution" data-product-anchor="system-demo">Ознакомиться с системой ↗</a></div>
  </div>
 </div></section>
 <script>
@@ -267,11 +267,22 @@
 const root=document.getElementById('media-growth');if(!root)return;
 const g=id=>document.getElementById(id),fmt=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+let latestPlan=null;
+function syncTelegram(doc=document){
+ if(!latestPlan)return;
+ const {goal,leads}=latestPlan;
+ const text='Здравствуйте! Хочу обсудить внедрение автономной системы привлечения клиентов.\n\nЧем занимается компания: \nСайт компании: \nСоциальные сети: \n\nЦель по калькулятору: '+fmt.format(goal)+' клиентов в месяц.\nПлановое количество входящих заявок: '+fmt.format(leads)+' в месяц.\n\nМои цели и дополнительные задачи: ';
+ const url='https://t.me/DZHORG?text='+encodeURIComponent(text);
+ doc.querySelectorAll('a[href^="https://t.me/DZHORG"]').forEach(link=>link.href=url);
+ doc.querySelectorAll('iframe').forEach(frame=>{try{if(frame.contentDocument)syncTelegram(frame.contentDocument);if(!frame.dataset.planListener){frame.dataset.planListener='1';frame.addEventListener('load',()=>{try{if(frame.contentDocument)syncTelegram(frame.contentDocument)}catch(e){}})}}catch(e){}});
+}
+document.addEventListener('DOMContentLoaded',()=>syncTelegram());
 function n(id,f,a,b){const el=g(id),v=Number(el.value);return el.value.trim()===''?f:clamp(Number.isFinite(v)?v:f,a,b)}
 function calc(){
 const goal=Math.round(n('gr-goal',10,1,100)),sale=n('gr-sale',10,.01,100),lead=n('gr-lead',.1,.01,100),avg=n('gr-avg',5000,1,10000000),follow=n('gr-follow',.5,0,100),base=Math.round(n('gr-base',0,0,10000000)),months=Number(g('gr-months').value);
 const leads=Math.ceil(goal/(sale/100)-1e-9),reach=Math.ceil(leads/(lead/100)-1e-9),videos=Math.max(1,Math.ceil(reach/avg-1e-9)),subs=Math.round(reach*follow/100),end=base+subs*months;
 const awareness=Math.floor(videos*.5),expert=Math.floor(videos*.3),conversion=videos-awareness-expert;
+latestPlan={goal,leads};syncTelegram();
 [['gr-reach-out',reach],['gr-leads-out',leads],['gr-goal-out',goal],['gr-videos-out',videos],['gr-awareness',awareness],['gr-expert',expert],['gr-conversion',conversion],['gr-start',base],['gr-end',end]].forEach(([id,v])=>g(id).textContent=fmt.format(v));
 g('gr-follow-out').textContent='+'+fmt.format(subs);g('gr-period').textContent='ЧЕРЕЗ '+months+(months===3?' МЕСЯЦА':' МЕСЯЦЕВ');
 const chart=g('gr-chart');chart.replaceChildren();let cap=Math.max(end,1);
