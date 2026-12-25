@@ -1,2 +1,6 @@
-# videosochi.agency
-Видеопродакшн, съемка Reels и SMM продвижение для бизнеса в Сочи
+# Media Active
+
+Автономная система привлечения клиентов для строительных компаний на базе 7 ИИ-агентов.
+
+- [Медиаактив для бизнеса](https://mediaactive-biz.github.io/)
+- [Дорожная карта внедрения](https://mediaactive-biz.github.io/roadmap/)
